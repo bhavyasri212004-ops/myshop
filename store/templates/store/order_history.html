@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order History - MyShop</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2874f0;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    th {
+        background: #2874f0;
+        color: white;
+        padding: 14px;
+    }
+
+    td {
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+
+    tr:hover td {
+        background: #f8f9ff;
+    }
+
+    td:nth-child(5) {
+        font-weight: bold;
+        color: #ff9800;
+    }
+
+    a {
+        display: block;
+        width: fit-content;
+        margin: 25px auto;
+        color: #2874f0;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        color: #ff9800;
+    }
+    @media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+table tr {
+    transition: background-color 0.2s ease;
+}
+
+table tr:hover td {
+    background-color: #eef3ff;
+}
+
+th {
+    letter-spacing: 0.3px;
+}
+</style>
+</head>
+<body>
+    <h1>MyShop - Order History</h1>
+
+    {% if orders %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Phone</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Order Date</th>
+                <th>status</th>
+            </tr>
+
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.phone }}</td>
+                <td>{{ order.items }}</td>
+                <td>₹{{ order.total }}</td>
+                <td>{{ order.created_at|date:"d-m-Y H:i" }}</td>
+                <td style="color: #2874f0; font-weight: bold;">Demo Order</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No orders found.</p>
+    {% endif %}
+
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>

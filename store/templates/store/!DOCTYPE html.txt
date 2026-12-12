@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyShop</title>
+</head>
+<body>
+    <h1>Welcome to MyShop!</h1>
+    <p>Your online shopping journey starts here.</p>
+</body>
+</html>

@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop Cart</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 25px;
+    background: #f5f7fa;
+}
+
+h1 {
+    text-align: center;
+    color: #2874f0;
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 900px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
+}
+
+.cart-item strong {
+    font-size: 18px;
+}
+
+.cart-item p {
+    color: #555;
+    margin: 8px 0;
+}
+
+.cart-item input[type="number"] {
+    width: 55px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.cart-item input[type="number"]:focus {
+    border-color: #2874f0;
+    outline: none;
+}
+
+button {
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #e68900;
+}
+
+.cart-item > strong {
+    color: #2874f0;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.total {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px solid #e5e7eb;
+    text-align: right;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+a {
+    color: #2874f0;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #ff9800;
+}
+
+.checkout-link {
+    display: inline-block;
+    background: #2874f0;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.checkout-link:hover {
+    background: #1256c4;
+    color: white;
+}
+
+.clear-link {
+    margin-left: 20px;
+    color: red;
+}
+
+@media (max-width: 600px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item > strong {
+        align-self: flex-end;
+    }
+
+    .total {
+        text-align: right;
+    }
+}
+.cart-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.cart-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+    </style>
+</head>
+<body>
+    <h1>🛒 My Shopping Cart</h1>
+
+    {% for item in items %}
+    <div class="cart-item">
+    <div>
+        <strong>{{ item.name }}</strong>
+        Price: ₹{{ item.price }}
+        {% load static %}
+
+<div class="cart-image">
+    {% if item.id == 1 %}
+        <img src="{% static 'store/products/tshirt.jpeg' %}" alt="{{ item.name }}">
+    {% elif item.id == 2 %}
+        <img src="{% static 'store/products/headphone.jpeg' %}" alt="{{ item.name }}">
+    {% elif item.id == 3 %}
+        <img src="{% static 'store/products/watch.jpeg' %}" alt="{{ item.name }}">
+    {% elif item.id == 4 %}
+        <img src="{% static 'store/products/shoes.jpeg' %}" alt="{{ item.name }}">
+    {% elif item.id == 5 %}
+        🛋️
+    {% elif item.id == 6 %}
+        💄
+    {% endif %}
+</div>
+
+<form action="{% url 'update_cart' item.id %}" method="post">
+    {% csrf_token %}
+    <label>Quantity:</label>
+    <input
+        type="number"
+        name="quantity"
+        value="{{ item.quantity }}"
+        min="0"
+        required
+    >
+    <button type="submit">Update</button>
+</form>
+            </div>
+            <strong>₹{{ item.subtotal }}</strong>
+            <form action="{% url 'remove_from_cart' item.id %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Remove</button>
+</form>
+        </div>
+    {% empty %}
+        <p>Your cart is empty. Go shopping!</p>
+    {% endfor %}
+
+    <p class="total">Total: ₹{{ total }}</p>
+
+    <a href="/">← Continue Shopping</a>
+    <br><br>
+
+<a href="{% url 'checkout' %}" class="checkout-link">
+    Proceed to Checkout →
+</a>
+
+<a href="{% url 'clear_cart' %}"
+   style="margin-left: 20px; color: red;">
+   🗑️ Clear My Cart
+</a>
+</body>
+</html>

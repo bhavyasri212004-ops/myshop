@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop Checkout</title>
+    <style>
+       
+       body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    padding: 30px;
+    text-align: center;
+}
+
+.checkout {
+    background: white;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.checkout h1 {
+    color: #2874f0;
+    margin-bottom: 25px;
+}
+
+.checkout h2 {
+    color: #333;
+}
+
+.checkout h3 {
+    color: #222;
+}
+
+.checkout p {
+    color: #555;
+}
+
+input,
+textarea {
+    width: 90%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #2874f0;
+    box-shadow: 0 0 5px rgba(40, 116, 240, 0.2);
+}
+
+button {
+    background: #ff9800;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #e68900;
+}
+
+a {
+    color: #2874f0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #ff9800;
+}
+.checkout input,
+.checkout textarea {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkout input:hover,
+.checkout textarea:hover {
+    border-color: #2874f0;
+}
+.checkout button {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 15px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.checkout button:hover {
+    background-color: #e68900;
+    transform: scale(1.03);
+}
+.payment-message {
+    background: #fff8e1;
+    color: #7a5200;
+    border: 1px solid #ffd54f;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: left;
+}
+    </style>
+</head>
+<body>
+    {% if success %}
+    <h2 style="color: green;">{{ success }}</h2>
+{% endif %}
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+    <div class="checkout">
+        <div id="payment-message" class="payment-message">
+    💳 Online payment is currently unavailable. This demo order can still be placed.
+</div>
+        <h1>🛍️ MyShop Checkout</h1>
+        <h2>Order Summary</h2>
+
+        {% for item in items %}
+            <p>{{ item.name }} × {{ item.quantity }}
+               — ₹{{ item.subtotal }}</p>
+        {% empty %}
+            <p>Your cart is empty.</p>
+        {% endfor %}
+
+        <h3>Total: ₹{{ total }}</h3>
+
+        <a href="{% url 'cart' %}">← Back to Cart</a>
+        <br><br>
+        <h3>Delivery Details</h3>
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <input type="text" name="customer_name"
+               placeholder="Full Name" required>
+    </p>
+
+    <p>
+        <input type="tel" name="phone"
+               placeholder="Phone Number"
+               pattern="[0-9]{10}" maxlength="10" required>
+    </p>
+
+    <p>
+        <textarea name="address"
+                  placeholder="Full Delivery Address"
+                  rows="4" required></textarea>
+    </p>
+
+  <button type="submit">Place Order (Demo)</button>
+</form>
+   
+    </div>
+    <script>
+    document.querySelector("form").addEventListener("submit", function () {
+      
+    });
+</script>
+</body>
+</html>
