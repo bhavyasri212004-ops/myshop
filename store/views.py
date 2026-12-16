@@ -1,5 +1,7 @@
 from unicodedata import category
 
+from django.http import JsonResponse
+
 from .models import Order, Product
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -41,6 +43,13 @@ def add_to_cart(request, product_id):
         cart[key] = cart.get(key, 0) + quantity
 
         request.session['cart'] = cart
+
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({
+                'success': True,
+                'message': 'Product added to cart successfully!',
+                'cart_count': sum(cart.values())
+            })
 
     return redirect('home')
 
@@ -93,10 +102,38 @@ def update_cart(request, product_id):
     return redirect('cart')
 def checkout(request):
     cart = request.session.get('cart', {})
+    selected_ids = request.session.get('selected_products', [])
+
+    # Step 1: Receive selected products from cart page
+    if request.method == 'POST' and request.POST.get('action') == 'select_for_checkout':
+
+        submitted_ids = request.POST.getlist('selected_products')
+
+        selected_ids = list(dict.fromkeys(
+            product_id for product_id in submitted_ids
+            if product_id in cart
+        ))
+
+        if not selected_ids:
+            return redirect('cart')
+
+        request.session['selected_products'] = selected_ids
+        return redirect('checkout')
+
+    # Step 2: Check selected products still exist in cart
+    selected_ids = [
+        str(product_id) for product_id in selected_ids
+        if str(product_id) in cart
+    ]
+
+    if not selected_ids:
+        return redirect('cart')
+
     items = []
     total = 0
 
-    for product in Product.objects.all():
+    for product_id in selected_ids:
+        product = get_object_or_404(Product, id=product_id)
         quantity = cart.get(str(product.id), 0)
 
         if quantity > 0:
@@ -112,9 +149,8 @@ def checkout(request):
 
             total += subtotal
 
-    if request.method == 'POST':
-        if not items:
-            return redirect('cart')
+    # Step 3: Place the order
+    if request.method == 'POST' and request.POST.get('action') == 'place_order':
 
         customer_name = request.POST.get('customer_name', '').strip()
         phone = request.POST.get('phone', '').strip()
@@ -132,6 +168,9 @@ def checkout(request):
                 'error': 'Enter a valid name, 10-digit phone number, and address.',
             })
 
+        if not items:
+            return redirect('cart')
+
         Order.objects.create(
             customer_name=customer_name,
             phone=phone,
@@ -142,7 +181,12 @@ def checkout(request):
             total=total,
         )
 
-        request.session['cart'] = {}
+        # Remove only purchased products
+        for product_id in selected_ids:
+            cart.pop(str(product_id), None)
+
+        request.session['cart'] = cart
+        request.session.pop('selected_products', None)
 
         return render(request, 'store/checkout.html', {
             'items': [],

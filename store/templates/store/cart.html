@@ -148,9 +148,21 @@ a:hover {
 </head>
 <body>
     <h1>🛒 My Shopping Cart</h1>
+    <label>
+        <input type="checkbox" id="select-all">
+        Select All
+    </label>
 
     {% for item in items %}
+
+    {% csrf_token %}
     <div class="cart-item">
+        <input
+            type="checkbox"
+            name="selected_products"
+            value="{{ item.id }}"
+            class="product-checkbox"
+        >
     <div>
         <strong>{{ item.name }}</strong>
         Price: ₹{{ item.price }}
@@ -194,19 +206,57 @@ a:hover {
     {% empty %}
         <p>Your cart is empty. Go shopping!</p>
     {% endfor %}
+    <form id="selection-form" action="{% url 'checkout' %}" method="post" style="display:none;">
+        {% csrf_token %}
+    </form>
 
     <p class="total">Total: ₹{{ total }}</p>
 
     <a href="/">← Continue Shopping</a>
     <br><br>
 
-<a href="{% url 'checkout' %}" class="checkout-link">
+<button type="button" id="proceed-checkout" class="checkout-link">
     Proceed to Checkout →
-</a>
+</button>
 
 <a href="{% url 'clear_cart' %}"
    style="margin-left: 20px; color: red;">
    🗑️ Clear My Cart
 </a>
+
+<script>
+document.getElementById('select-all').addEventListener('change', function () {
+    document.querySelectorAll('.product-checkbox').forEach(function (checkbox) {
+        checkbox.checked = document.getElementById('select-all').checked;
+    });
+});
+
+document.getElementById('proceed-checkout').addEventListener('click', function () {
+    const selected = document.querySelectorAll('.product-checkbox:checked');
+
+    if (selected.length === 0) {
+        alert('Please select at least one product.');
+        return;
+    }
+
+    const form = document.getElementById('selection-form');
+
+    selected.forEach(function (checkbox) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'selected_products';
+        input.value = checkbox.value;
+        form.appendChild(input);
+    });
+
+    const action = document.createElement('input');
+    action.type = 'hidden';
+    action.name = 'action';
+    action.value = 'select_for_checkout';
+    form.appendChild(action);
+
+    form.submit();
+});
+</script>
 </body>
 </html>

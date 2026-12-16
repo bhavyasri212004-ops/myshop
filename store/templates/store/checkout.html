@@ -139,6 +139,7 @@ a:hover {
         <h3>Delivery Details</h3>
 <form method="post">
     {% csrf_token %}
+    <input type="hidden" name="action" value="place_order">
 
     <p>
         <input type="text" name="customer_name"
