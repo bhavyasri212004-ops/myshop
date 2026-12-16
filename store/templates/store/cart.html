@@ -157,12 +157,13 @@ a:hover {
 
     {% csrf_token %}
     <div class="cart-item">
-        <input
-            type="checkbox"
-            name="selected_products"
-            value="{{ item.id }}"
-            class="product-checkbox"
-        >
+    <input
+        type="checkbox"
+        name="selected_products"
+        value="{{ item.id }}"
+        class="product-checkbox"
+        data-subtotal="{{ item.subtotal }}"
+    >
     <div>
         <strong>{{ item.name }}</strong>
         Price: ₹{{ item.price }}
@@ -210,7 +211,9 @@ a:hover {
         {% csrf_token %}
     </form>
 
-    <p class="total">Total: ₹{{ total }}</p>
+   <p class="total">
+    Selected Total: ₹<span id="selected-total">0.00</span>
+</p>
 
     <a href="/">← Continue Shopping</a>
     <br><br>
@@ -257,6 +260,33 @@ document.getElementById('proceed-checkout').addEventListener('click', function (
 
     form.submit();
 });
+function updateSelectedTotal() {
+    let total = 0;
+
+    document.querySelectorAll('.product-checkbox:checked').forEach(function (checkbox) {
+        total += parseFloat(checkbox.dataset.subtotal || 0);
+    });
+
+    document.getElementById('selected-total').textContent = total.toFixed(2);
+}
+
+document.querySelectorAll('.product-checkbox').forEach(function (checkbox) {
+    checkbox.addEventListener('change', function () {
+
+        const all = document.querySelectorAll('.product-checkbox');
+        const checked = document.querySelectorAll('.product-checkbox:checked');
+
+        document.getElementById('select-all').checked =
+            all.length > 0 && all.length === checked.length;
+
+        updateSelectedTotal();
+    });
+});
+
+document.getElementById('select-all').addEventListener('change', updateSelectedTotal);
+
+updateSelectedTotal();
+
 </script>
 </body>
 </html>
