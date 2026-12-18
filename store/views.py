@@ -337,6 +337,7 @@ def checkout(request):
                     'username': request.user.username,
                 })
 
+            # Demo orders are recorded without changing product stock.
             Order.objects.create(
                 user=request.user,
                 customer_name=customer_name,
@@ -348,11 +349,6 @@ def checkout(request):
                 ),
                 total=current_total,
             )
-
-            for item in current_items:
-                product = locked_by_id[str(item['id'])]
-                product.stock -= item['quantity']
-                product.save(update_fields=['stock'])
 
         # Remove only the products that were purchased.
         for item in current_items:
