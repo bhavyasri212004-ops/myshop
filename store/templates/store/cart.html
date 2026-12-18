@@ -1,292 +1,492 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyShop Cart</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 25px;
-    background: #f5f7fa;
-}
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            background: #f5f7fa;
+            color: #222;
+        }
 
-h1 {
-    text-align: center;
-    color: #2874f0;
-    margin-bottom: 30px;
-}
+        h1 {
+            text-align: center;
+            color: #2874f0;
+            margin-bottom: 30px;
+        }
 
-.cart-item {
-    background: white;
-    padding: 20px;
-    margin: 15px auto;
-    max-width: 900px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+        .cart-container {
+            max-width: 950px;
+            margin: auto;
+        }
 
-.cart-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
-}
+        .select-all-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
 
-.cart-item strong {
-    font-size: 18px;
-}
+        .cart-item {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: 0.2s;
+        }
 
-.cart-item p {
-    color: #555;
-    margin: 8px 0;
-}
+        .cart-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
+        }
 
-.cart-item input[type="number"] {
-    width: 55px;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    text-align: center;
-}
+        .cart-details {
+            flex: 1;
+        }
 
-.cart-item input[type="number"]:focus {
-    border-color: #2874f0;
-    outline: none;
-}
+        .cart-details strong {
+            font-size: 18px;
+        }
 
-button {
-    background: #ff9800;
-    color: white;
-    border: none;
-    padding: 9px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-}
+        .cart-details p {
+            color: #555;
+            margin: 8px 0;
+        }
 
-button:hover {
-    background: #e68900;
-}
+        .cart-image {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+            background: #f5f7fa;
+            border-radius: 8px;
+        }
 
-.cart-item > strong {
-    color: #2874f0;
-    font-size: 20px;
-    white-space: nowrap;
-}
+        .cart-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
 
-.total {
-    margin-top: 25px;
-    padding-top: 15px;
-    border-top: 2px solid #e5e7eb;
-    text-align: right;
-    font-size: 28px;
-    font-weight: bold;
-    color: #2563eb;
-}
-a {
-    color: #2874f0;
-    font-weight: bold;
-}
+        .cart-item input[type="number"] {
+            width: 65px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            text-align: center;
+        }
 
-a:hover {
-    color: #ff9800;
-}
+        button {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
 
-.checkout-link {
-    display: inline-block;
-    background: #2874f0;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    margin-top: 10px;
-}
+        button:hover {
+            background: #e68900;
+        }
 
-.checkout-link:hover {
-    background: #1256c4;
-    color: white;
-}
+        .remove-button {
+            background: #dc3545;
+        }
 
-.clear-link {
-    margin-left: 20px;
-    color: red;
-}
+        .remove-button:hover {
+            background: #b52a37;
+        }
 
-@media (max-width: 600px) {
-    .cart-item {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+        .subtotal {
+            color: #2874f0;
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
 
-    .cart-item > strong {
-        align-self: flex-end;
-    }
+        input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            cursor: pointer;
+        }
 
-    .total {
-        text-align: right;
-    }
-}
-.cart-image {
-    width: 100px;
-    height: 100px;
-    flex-shrink: 0;
-}
+        .total {
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            text-align: right;
+            font-size: 26px;
+            font-weight: bold;
+            color: #2563eb;
+        }
 
-.cart-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        a {
+            color: #2874f0;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ff9800;
+        }
+
+        .checkout-link {
+            background: #2874f0;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .checkout-link:hover {
+            background: #1256c4;
+        }
+
+        .clear-button {
+            background: #dc3545;
+        }
+
+        .clear-button:hover {
+            background: #b52a37;
+        }
+
+        .empty-cart {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 15px;
+            }
+
+            .cart-details {
+                min-width: 150px;
+            }
+
+            .cart-image {
+                width: 85px;
+                height: 85px;
+            }
+
+            .subtotal {
+                margin-left: auto;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+
+            .total {
+                font-size: 22px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <h1>🛒 My Shopping Cart</h1>
-    <label>
-        <input type="checkbox" id="select-all">
-        Select All
-    </label>
 
-    {% for item in items %}
+<h1>🛒 My Shopping Cart</h1>
 
-    {% csrf_token %}
-    <div class="cart-item">
-    <input
-        type="checkbox"
-        name="selected_products"
-        value="{{ item.id }}"
-        class="product-checkbox"
-        data-subtotal="{{ item.subtotal }}"
-    >
-    <div>
-        <strong>{{ item.name }}</strong>
-        Price: ₹{{ item.price }}
-        {% load static %}
+<div class="cart-container">
 
-<div class="cart-image">
-    {% if item.id == 1 %}
-        <img src="{% static 'store/products/tshirt.jpeg' %}" alt="{{ item.name }}">
-    {% elif item.id == 2 %}
-        <img src="{% static 'store/products/headphone.jpeg' %}" alt="{{ item.name }}">
-    {% elif item.id == 3 %}
-        <img src="{% static 'store/products/watch.jpeg' %}" alt="{{ item.name }}">
-    {% elif item.id == 4 %}
-        <img src="{% static 'store/products/shoes.jpeg' %}" alt="{{ item.name }}">
-    {% elif item.id == 5 %}
-        🛋️
-    {% elif item.id == 6 %}
-        💄
+    {% if items %}
+
+        <!-- SELECT ALL -->
+        <div class="select-all-box">
+            <label>
+                <input type="checkbox" id="select-all">
+                <strong>Select All Products</strong>
+            </label>
+        </div>
+
+        <!-- CART PRODUCTS -->
+        {% for item in items %}
+
+            <div class="cart-item">
+
+                <input
+                    type="checkbox"
+                    name="selected_products"
+                    value="{{ item.id }}"
+                    class="product-checkbox"
+                    data-subtotal="{{ item.subtotal }}"
+                >
+
+                <div class="cart-image">
+
+                    {% if item.image %}
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }}"
+                        >
+                    {% else %}
+                        <span>No Image</span>
+                    {% endif %}
+
+                </div>
+
+                <div class="cart-details">
+
+                    <strong>{{ item.name }}</strong>
+
+                    <p>Price: ₹{{ item.price }}</p>
+
+                    <form
+                        action="{% url 'update_cart' item.id %}"
+                        method="post"
+                    >
+                        {% csrf_token %}
+
+                        <label>Quantity:</label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            value="{{ item.quantity }}"
+                            min="0"
+                            required
+                        >
+
+                        <button type="submit">Update</button>
+
+                    </form>
+
+                </div>
+
+                <strong class="subtotal">
+                    ₹{{ item.subtotal }}
+                </strong>
+
+                <form
+                    action="{% url 'remove_from_cart' item.id %}"
+                    method="post"
+                >
+                    {% csrf_token %}
+
+                    <button type="submit" class="remove-button">
+                        Remove
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endfor %}
+
+
+        <!-- SELECTED TOTAL -->
+        <div class="total">
+            Selected Total: ₹<span id="selected-total">0.00</span>
+        </div>
+
+
+        <!-- CHECKOUT FORM -->
+        <form
+            id="selection-form"
+            action="{% url 'checkout' %}"
+            method="post"
+        >
+            {% csrf_token %}
+            <input
+                type="hidden"
+                name="action"
+                value="select_for_checkout"
+            >
+        </form>
+
+
+        <!-- ACTIONS -->
+        <div class="actions">
+
+            <a href="{% url 'home' %}">
+                ← Continue Shopping
+            </a>
+
+            <button
+                type="button"
+                id="proceed-checkout"
+                class="checkout-link"
+            >
+                Proceed to Checkout →
+            </button>
+
+            <a href="{% url 'clear_cart' %}">
+                <button type="button" class="clear-button">
+                    🗑️ Clear My Cart
+                </button>
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>🛒 Your Cart is Empty!</h2>
+
+            <p>Add some products to start shopping.</p>
+
+            <a href="{% url 'home' %}">
+                Continue Shopping
+            </a>
+
+        </div>
+
     {% endif %}
+
 </div>
 
-<form action="{% url 'update_cart' item.id %}" method="post">
-    {% csrf_token %}
-    <label>Quantity:</label>
-    <input
-        type="number"
-        name="quantity"
-        value="{{ item.quantity }}"
-        min="0"
-        required
-    >
-    <button type="submit">Update</button>
-</form>
-            </div>
-            <strong>₹{{ item.subtotal }}</strong>
-            <form action="{% url 'remove_from_cart' item.id %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Remove</button>
-</form>
-        </div>
-    {% empty %}
-        <p>Your cart is empty. Go shopping!</p>
-    {% endfor %}
-    <form id="selection-form" action="{% url 'checkout' %}" method="post" style="display:none;">
-        {% csrf_token %}
-    </form>
-
-   <p class="total">
-    Selected Total: ₹<span id="selected-total">0.00</span>
-</p>
-
-    <a href="/">← Continue Shopping</a>
-    <br><br>
-
-<button type="button" id="proceed-checkout" class="checkout-link">
-    Proceed to Checkout →
-</button>
-
-<a href="{% url 'clear_cart' %}"
-   style="margin-left: 20px; color: red;">
-   🗑️ Clear My Cart
-</a>
 
 <script>
-document.getElementById('select-all').addEventListener('change', function () {
-    document.querySelectorAll('.product-checkbox').forEach(function (checkbox) {
-        checkbox.checked = document.getElementById('select-all').checked;
-    });
-});
 
-document.getElementById('proceed-checkout').addEventListener('click', function () {
-    const selected = document.querySelectorAll('.product-checkbox:checked');
+const selectAll = document.getElementById('select-all');
 
-    if (selected.length === 0) {
-        alert('Please select at least one product.');
-        return;
-    }
+const checkboxes = document.querySelectorAll('.product-checkbox');
 
-    const form = document.getElementById('selection-form');
+const selectedTotal = document.getElementById('selected-total');
 
-    selected.forEach(function (checkbox) {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = 'selected_products';
-        input.value = checkbox.value;
-        form.appendChild(input);
-    });
 
-    const action = document.createElement('input');
-    action.type = 'hidden';
-    action.name = 'action';
-    action.value = 'select_for_checkout';
-    form.appendChild(action);
-
-    form.submit();
-});
+// UPDATE SELECTED TOTAL
 function updateSelectedTotal() {
+
     let total = 0;
 
-    document.querySelectorAll('.product-checkbox:checked').forEach(function (checkbox) {
-        total += parseFloat(checkbox.dataset.subtotal || 0);
+    checkboxes.forEach(function(checkbox) {
+
+        if (checkbox.checked) {
+            total += parseFloat(checkbox.dataset.subtotal || 0);
+        }
+
     });
 
-    document.getElementById('selected-total').textContent = total.toFixed(2);
+    selectedTotal.textContent = total.toFixed(2);
+
 }
 
-document.querySelectorAll('.product-checkbox').forEach(function (checkbox) {
-    checkbox.addEventListener('change', function () {
 
-        const all = document.querySelectorAll('.product-checkbox');
-        const checked = document.querySelectorAll('.product-checkbox:checked');
+// SELECT ALL
+selectAll.addEventListener('change', function() {
 
-        document.getElementById('select-all').checked =
-            all.length > 0 && all.length === checked.length;
+    checkboxes.forEach(function(checkbox) {
 
-        updateSelectedTotal();
+        checkbox.checked = selectAll.checked;
+
     });
+
+    updateSelectedTotal();
+
 });
 
-document.getElementById('select-all').addEventListener('change', updateSelectedTotal);
 
+// INDIVIDUAL PRODUCT SELECTION
+checkboxes.forEach(function(checkbox) {
+
+    checkbox.addEventListener('change', function() {
+
+        const checkedCount =
+            document.querySelectorAll('.product-checkbox:checked').length;
+
+        selectAll.checked =
+            checkboxes.length > 0 &&
+            checkedCount === checkboxes.length;
+
+        updateSelectedTotal();
+
+    });
+
+});
+
+
+// PROCEED TO CHECKOUT
+document.getElementById('proceed-checkout')?.addEventListener(
+    'click',
+    function() {
+
+        const selected =
+            document.querySelectorAll('.product-checkbox:checked');
+
+        if (selected.length === 0) {
+
+            alert('Please select at least one product.');
+
+            return;
+
+        }
+
+        const form = document.getElementById('selection-form');
+
+        // Remove previously generated inputs
+        form.querySelectorAll('.selected-input').forEach(
+            input => input.remove()
+        );
+
+        selected.forEach(function(checkbox) {
+
+            const input = document.createElement('input');
+
+            input.type = 'hidden';
+            input.name = 'selected_products';
+            input.value = checkbox.value;
+            input.className = 'selected-input';
+
+            form.appendChild(input);
+
+        });
+
+        form.submit();
+
+    }
+);
+
+
+// INITIAL TOTAL
 updateSelectedTotal();
 
 </script>
+
 </body>
 </html>

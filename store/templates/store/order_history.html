@@ -2,130 +2,158 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order History - MyShop</title>
+
     <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f5f7fa;
-        margin: 0;
-        padding: 30px;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    h1 {
-        text-align: center;
-        color: #2874f0;
-        margin-bottom: 30px;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 30px;
+        }
 
-    table {
-        width: 100%;
-        max-width: 1100px;
-        margin: 0 auto;
-        border-collapse: collapse;
-        background: white;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
-    }
+        h1 {
+            text-align: center;
+            color: #2874f0;
+            margin-bottom: 30px;
+        }
 
-    th {
-        background: #2874f0;
-        color: white;
-        padding: 14px;
-    }
+        .table-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+        }
 
-    td {
-        padding: 14px;
-        text-align: center;
-        border-bottom: 1px solid #eee;
-    }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
 
-    tr:hover td {
-        background: #f8f9ff;
-    }
+        th {
+            background: #2874f0;
+            color: white;
+            padding: 14px;
+            letter-spacing: 0.3px;
+        }
 
-    td:nth-child(5) {
-        font-weight: bold;
-        color: #ff9800;
-    }
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
 
-    a {
-        display: block;
-        width: fit-content;
-        margin: 25px auto;
-        color: #2874f0;
-        text-decoration: none;
-        font-weight: bold;
-    }
+        tbody tr:hover {
+            background: #eef3ff;
+        }
 
-    a:hover {
-        color: #ff9800;
-    }
-    @media (max-width: 600px) {
-    body {
-        padding: 15px;
-    }
+        .total {
+            font-weight: bold;
+            color: #ff9800;
+        }
 
-    table {
-        font-size: 12px;
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
+        .status {
+            color: #2874f0;
+            font-weight: bold;
+        }
 
-    th,
-    td {
-        padding: 10px;
-    }
+        .empty {
+            text-align: center;
+            background: white;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
 
-    h1 {
-        font-size: 24px;
-    }
-}
-table tr {
-    transition: background-color 0.2s ease;
-}
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 25px auto;
+            padding: 12px 22px;
+            background: #2874f0;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
 
-table tr:hover td {
-    background-color: #eef3ff;
-}
+        .back-btn:hover {
+            background: #1558c0;
+        }
 
-th {
-    letter-spacing: 0.3px;
-}
-</style>
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <h1>MyShop - Order History</h1>
 
     {% if orders %}
-        <table border="1" cellpadding="10">
-            <tr>
-                <th>Order ID</th>
-                <th>Customer Name</th>
-                <th>Phone</th>
-                <th>Items</th>
-                <th>Total</th>
-                <th>Order Date</th>
-                <th>status</th>
-            </tr>
 
-            {% for order in orders %}
-            <tr>
-                <td>{{ order.id }}</td>
-                <td>{{ order.customer_name }}</td>
-                <td>{{ order.phone }}</td>
-                <td>{{ order.items }}</td>
-                <td>₹{{ order.total }}</td>
-                <td>{{ order.created_at|date:"d-m-Y H:i" }}</td>
-                <td style="color: #2874f0; font-weight: bold;">Demo Order</td>
-            </tr>
-            {% endfor %}
-        </table>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Phone</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.phone }}</td>
+                        <td>{{ order.items }}</td>
+                        <td class="total">₹{{ order.total }}</td>
+                        <td>{{ order.created_at|date:"d-m-Y H:i" }}</td>
+                        <td class="status">Demo Order</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
     {% else %}
-        <p>No orders found.</p>
+
+        <div class="empty">
+            <h2>No Orders Yet! 🛍️</h2>
+            <p>Your order history will appear here after placing an order.</p>
+        </div>
+
     {% endif %}
 
-    <p><a href="/">Back to Home</a></p>
+    <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+
 </body>
 </html>
