@@ -403,13 +403,15 @@ function updateSelectedTotal() {
 
     });
 
-    selectedTotal.textContent = total.toFixed(2);
+    if (selectedTotal) {
+        selectedTotal.textContent = total.toFixed(2);
+    }
 
 }
 
 
 // SELECT ALL
-selectAll.addEventListener('change', function() {
+selectAll?.addEventListener('change', function() {
 
     checkboxes.forEach(function(checkbox) {
 
